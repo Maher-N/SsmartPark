@@ -1,0 +1,66 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+/* ── Accessibility: Focus-visible ring ──────────────────────
+   Visible only for keyboard navigation (not mouse/touch).
+   Meets WCAG 2.1 AA Success Criterion 2.4.7 (Focus Visible).
+   ─────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 3px solid #001081;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Override for dark-bg contexts: white ring */
+.focus-ring-white:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Remove default outline for mouse users (handled per-component) */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Accessibility: Screen-reader-only utility ─────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ── Scrollbar hide utility ────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── EDS Text Input Field — placeholder colour #D1D4D4 ───────
+   Matches EDS spec: "Decoration=Outline, Style=1" anatomy
+   ─────────────────────────────────────────────────────────── */
+input::placeholder,
+textarea::placeholder {
+  color: #D1D4D4;
+  opacity: 1;
+  font-family: "Readex Pro", Inter, sans-serif;
+}
+
+/* ── EDS Input focus ring ─────────────────────────────────── */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #001081;
+  outline-offset: 0;
+  border-color: #001081 !important;
+  box-shadow: 0 0 0 3px rgba(0, 16, 129, 0.12);
+}
+
+/* ── Smooth momentum scroll on carousels ──────────────────── */
+.snap-x-mandatory {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
